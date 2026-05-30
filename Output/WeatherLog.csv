@@ -1,0 +1,40 @@
+"Timestamp,City,Temperature(C),WeatherCondition" + Environment.NewLine
+2026-05-28 13:04:27,erode,36.3,overcast clouds
+
+2026-05-28 13:07:33,Mumbai,34.0,smoke
+
+2026-05-28 13:08:39,chennai,38.6,few clouds
+
+2026-05-28 13:10:57,erode,36.3,overcast clouds
+
+2026-05-28 13:11:38,erode,36.3,overcast clouds
+
+2026-05-28 14:14:37,erode,36.9,overcast clouds
+
+2026-05-28 14:26:49,erode,36.3,overcast clouds
+
+2026-05-28 14:29:35,erode,36.3,overcast clouds
+
+2026-05-28 14:40:10,erode,0.0,
+
+2026-05-28 14:41:02,erode,0.0,
+
+2026-05-28 14:44:08,erode,0.0,
+
+2026-05-28 14:46:37,erode,0.0,
+
+2026-05-28 14:48:06,chennai,0.0,
+
+2026-05-28 14:52:42,Erode,38.0,overcast clouds
+
+2026-05-29 10:28:56,pune,31.5,clear sky
+
+2026-05-29 21:02:21,erode,23.0,heavy intensity rain
+
+2026-05-29 21:06:46,erode,23.0,heavy intensity rain
+
+2026-05-29 21:11:55,erode,23.0,heavy intensity rain
+
+2026-05-30 07:04:27,pune,27.4,clear sky
+
+2026-05-30 07:16:41,Erode,25.3,broken clouds

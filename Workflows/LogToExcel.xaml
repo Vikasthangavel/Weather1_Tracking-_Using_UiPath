@@ -1,0 +1,140 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="LogToExcel" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uia="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_CityName" Type="InArgument(x:String)" />
+    <x:Property Name="in_Temperature" Type="InArgument(x:Double)" />
+    <x:Property Name="in_WeatherCondition" Type="InArgument(x:String)" />
+  </x:Members>
+  <this:LogToExcel.in_CityName>
+    <InArgument x:TypeArguments="x:String" />
+  </this:LogToExcel.in_CityName>
+  <this:LogToExcel.in_Temperature>
+    <InArgument x:TypeArguments="x:Double" />
+  </this:LogToExcel.in_Temperature>
+  <this:LogToExcel.in_WeatherCondition>
+    <InArgument x:TypeArguments="x:String" />
+  </this:LogToExcel.in_WeatherCondition>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_LogToExcel</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence sap:VirtualizedContainerService.HintSize="600,900" sap2010:WorkflowViewState.IdRef="Sequence_LogToExcel">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="logFilePath" />
+      <Variable x:TypeArguments="x:String" Name="outputFolder" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dtLog" />
+      <Variable x:TypeArguments="sd:DataRow" Name="newRow" />
+      <Variable x:TypeArguments="x:Boolean" Name="fileExists" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Assign DisplayName="Set output folder path" sap:VirtualizedContainerService.HintSize="550,80" sap2010:WorkflowViewState.IdRef="Assign_OutputFolder">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[outputFolder]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[Path.Combine(Environment.CurrentDirectory, "Output")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Set log file path to Output\WeatherLog.xlsx" sap:VirtualizedContainerService.HintSize="550,80" sap2010:WorkflowViewState.IdRef="Assign_LogPath">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[logFilePath]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[Path.Combine(outputFolder, "WeatherLog.xlsx")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <If Condition="[Not Directory.Exists(outputFolder)]" DisplayName="Create Output folder if it does not exist" sap:VirtualizedContainerService.HintSize="550,150" sap2010:WorkflowViewState.IdRef="If_CreateFolder">
+      <If.Then>
+        <Assign DisplayName="Create Output directory" sap:VirtualizedContainerService.HintSize="520,80" sap2010:WorkflowViewState.IdRef="InvokeCode_CreateDir">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:String">[outputFolder]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:String">[Directory.CreateDirectory(outputFolder).FullName]</InArgument>
+          </Assign.Value>
+        </Assign>
+      </If.Then>
+    </If>
+    <Assign DisplayName="Check if WeatherLog.xlsx already exists" sap:VirtualizedContainerService.HintSize="550,80" sap2010:WorkflowViewState.IdRef="Assign_FileExists">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[fileExists]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">[File.Exists(logFilePath)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Build DataTable with columns: City, Temperature, WeatherCondition, Timestamp" sap:VirtualizedContainerService.HintSize="550,80" sap2010:WorkflowViewState.IdRef="Assign_BuildDT">
+      <Assign.To>
+        <OutArgument x:TypeArguments="sd:DataTable">[dtLog]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="sd:DataTable">[New System.Data.DataTable() With {.Columns = {New System.Data.DataColumn("City"), New System.Data.DataColumn("Temperature"), New System.Data.DataColumn("WeatherCondition"), New System.Data.DataColumn("Timestamp")}}]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:AddDataRow DisplayName="Add new weather record to DataTable (AddDataRow)" sap:VirtualizedContainerService.HintSize="550,120" sap2010:WorkflowViewState.IdRef="AddDataRow_Log">
+      <ui:AddDataRow.DataTable>
+        <InArgument x:TypeArguments="sd:DataTable">[dtLog]</InArgument>
+      </ui:AddDataRow.DataTable>
+      <ui:AddDataRow.ArrayRow>
+        <InArgument x:TypeArguments="x:Object[]">[New Object() {in_CityName, in_Temperature.ToString(), in_WeatherCondition, Now.ToString("yyyy-MM-dd HH:mm:ss")}]</InArgument>
+      </ui:AddDataRow.ArrayRow>
+    </ui:AddDataRow>
+    <ui:ExcelApplicationScope DisplayName="Open WeatherLog.xlsx and append data (ExcelApplicationScope)" sap:VirtualizedContainerService.HintSize="550,300" sap2010:WorkflowViewState.IdRef="ExcelScope_Log" WorkbookPath="[logFilePath]" CreateNewFile="[Not fileExists]" ReadOnly="False" AutoSave="True" Visible="False">
+      <ui:ExcelApplicationScope.Body>
+        <ActivityAction x:TypeArguments="ui:WorkbookApplication">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="ui:WorkbookApplication" Name="ExcelWorkbookScope" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Write data to WeatherLog sheet" sap2010:WorkflowViewState.IdRef="Sequence_ExcelBody">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:ExcelWriteRange DisplayName="Append weather row to WeatherLog sheet (ExcelWriteRange)" sap:VirtualizedContainerService.HintSize="520,120" sap2010:WorkflowViewState.IdRef="ExcelWrite_Log" SheetName="WeatherLog" DataTable="[dtLog]" StartingCell="[If(fileExists, &quot;A&quot; &amp; (CInt(Now.Ticks Mod 1000) + 2).ToString(), &quot;A1&quot;)]" AddHeaders="[Not fileExists]" />
+          </Sequence>
+        </ActivityAction>
+      </ui:ExcelApplicationScope.Body>
+    </ui:ExcelApplicationScope>
+    <ui:LogMessage DisplayName="Log: Weather data saved to WeatherLog.xlsx" sap:VirtualizedContainerService.HintSize="550,60" sap2010:WorkflowViewState.IdRef="WriteLine_LogDone" Level="[UiPath.Core.LogLevel.Info]" Message="[&quot;[LOG] Weather data saved to: &quot; &amp; logFilePath]" />
+  </Sequence>
+</Activity>

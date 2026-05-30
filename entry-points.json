@@ -1,0 +1,77 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "entryPoints": [
+    {
+      "filePath": "Main.xaml",
+      "uniqueId": "38fff532-df59-44dc-9bf3-1b9625b6d2f6",
+      "type": "process",
+      "input": {
+        "type": "object",
+        "properties": {
+          "UiPathEventConnector": {
+            "type": "string"
+          },
+          "UiPathEvent": {
+            "type": "string"
+          },
+          "UiPathEventObjectType": {
+            "type": "string"
+          },
+          "UiPathEventObjectId": {
+            "type": "string"
+          },
+          "UiPathAdditionalEventData": {
+            "type": "string"
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "filePath": "Workflows\\SendWeatherAlert.xaml",
+      "uniqueId": "841c608a-cd47-4fec-b1ab-007d44d8a77a",
+      "type": "process",
+      "input": {
+        "type": "object",
+        "properties": {
+          "UiPathEventConnector": {
+            "type": "string"
+          },
+          "UiPathEvent": {
+            "type": "string"
+          },
+          "UiPathEventObjectType": {
+            "type": "string"
+          },
+          "UiPathEventObjectId": {
+            "type": "string"
+          },
+          "UiPathAdditionalEventData": {
+            "type": "string"
+          },
+          "in_CityName": {
+            "type": "string"
+          },
+          "in_Temperature": {
+            "type": "number",
+            "minimum": -1.7976931348623157E+308,
+            "maximum": 1.7976931348623157E+308
+          },
+          "in_WeatherCondition": {
+            "type": "string"
+          },
+          "in_RecipientEmail": {
+            "type": "string"
+          },
+          "in_SenderEmail": {
+            "type": "string"
+          },
+          "in_SenderPassword": {
+            "type": "string"
+          }
+        },
+        "required": []
+      }
+    }
+  ]
+}
