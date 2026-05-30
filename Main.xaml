@@ -299,7 +299,7 @@
         <OutArgument x:TypeArguments="x:String">[apiKey]</OutArgument>
       </Assign.To>
       <Assign.Value>
-        <InArgument x:TypeArguments="x:String"></InArgument>
+        <InArgument x:TypeArguments="x:String">"YOUR API KEY FROM openweather"</InArgument>
       </Assign.Value>
     </Assign>
     <Assign DisplayName="Assign sender email address." sap:VirtualizedContainerService.HintSize="518.4,174.4" sap2010:WorkflowViewState.IdRef="Assign_Email1">
@@ -315,7 +315,7 @@
         <OutArgument x:TypeArguments="x:String">[senderPassword]</OutArgument>
       </Assign.To>
       <Assign.Value>
-        <InArgument x:TypeArguments="x:String"></InArgument>
+        <InArgument x:TypeArguments="x:String">"Your app password for given sender mail"</InArgument>
       </Assign.Value>
     </Assign>
     <Assign DisplayName="Assign recipient email address." sap:VirtualizedContainerService.HintSize="518.4,174.4" sap2010:WorkflowViewState.IdRef="Assign_Email3">
